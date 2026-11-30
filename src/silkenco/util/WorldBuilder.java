@@ -19,6 +19,7 @@ import silkenco.actors.Grass;
 import silkenco.actors.Mushroom;
 import silkenco.actors.Territory;
 import silkenco.actors.WolfPack;
+import silkenco.actors.BerryBush;
 import silkenco.nonblocking.Entrancehole;
 import silkenco.nonblocking.Rabbithole;
 import silkenco.util.io.SpawnInfo;
@@ -45,6 +46,7 @@ public class WorldBuilder {
         program.setDisplayInformation(AdultBear.class, new DisplayInformation(Color.yellow, "bear"));
         program.setDisplayInformation(Carcass.class, new DisplayInformation(Color.magenta, "carcass"));
         program.setDisplayInformation(Mushroom.class, new DisplayInformation(Color.pink, "fungi"));
+        program.setDisplayInformation(BerryBush.class, new DisplayInformation(Color.blue, "bush"));
         return program;
     }
 
@@ -98,7 +100,7 @@ public class WorldBuilder {
             for (int y = 0; y < world.getSize(); y++) {
                 Location location = new Location(x, y);
                 boolean free;
-                if(type.equals("rabbit")){
+                if(type.equals("rabbit") || type.equals("wolf") || type.equals("bear")){
                     free = world.isTileEmpty(location);
                 }else{
                     free = !world.containsNonBlocking(location);
@@ -131,11 +133,15 @@ public class WorldBuilder {
                 bear.setTerritory(territory);
                 world.setTile(location, bear);
                 break;
+            case "bush":
+                BerryBush bush = new BerryBush();
+                world.setTile(location, bush);
+                break;
         }
     }
 
     private boolean isKnownType(String type){
-        return type.equals("rabbit") || type.equals("grass") || type.equals("burrow")||type.equals("wolf")|| type.equals("bear");
+        return type.equals("rabbit") || type.equals("grass") || type.equals("burrow") ||type.equals("wolf") || type.equals("bear") || type.equals("bush");
         
     }
 

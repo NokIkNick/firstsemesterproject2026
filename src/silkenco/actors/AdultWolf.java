@@ -11,7 +11,7 @@ private int diggingCooldown;
     public AdultWolf(WolfPack pack){
         super(1, pack);
         this.reproductionTimer = 0;
-         this.diggingCooldown = 0;
+        this.diggingCooldown = 0;
     }
     @Override
     public void act(World world){
@@ -24,8 +24,11 @@ private int diggingCooldown;
 
     }
 
-    public void die(World world){
-
+    @Override
+    protected void die(World world) {
+        super.isAlive = false;
+        world.delete(this);
+        
     }
 
     private void dig(World world){

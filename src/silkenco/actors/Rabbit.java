@@ -19,10 +19,12 @@ public abstract class Rabbit extends Animal{
 
     protected Random random = new Random();
     protected Rabbithole homeHole;
-    
+
+    //max age measured in in-game days
+    private static final int MAX_AGE_DAYS = 10;
 
     public Rabbit(int age){
-        super(100, 100, 60, age, 100);
+        super(100, 100, MAX_AGE_DAYS * World.getTotalDayDuration(), age, 100);
         this.homeHole = null;
         currentState = AnimalState.ROAMING;
     }
@@ -130,6 +132,7 @@ public abstract class Rabbit extends Animal{
         grass.getEaten(world);
         hunger = 100;
     }
+    
 
     //enters the home hole through the entrance the rabbit is standing on
     private void enterHome(World world){
@@ -154,10 +157,6 @@ public abstract class Rabbit extends Animal{
             return false;
     }
 
-
-    public void sleep(){
-        currentEnergy = energy;
-    }
     /**
      * Tries to move the Rabbit, by checking the empty surrounding tiles. If they are empty, the Rabbit moves randomly.
      * @param world
@@ -181,14 +180,6 @@ public abstract class Rabbit extends Animal{
     }
 
 
-    private void useEnergy(){
-        if (currentEnergy <= 0) {
-            throw new RuntimeException("Could not reduce energy, due to energy being too low."); //TODO make proper exception
-        }
-        currentEnergy = currentEnergy - 10;
-
-    }
-
     @Override 
     protected void die(World world){
         //a rabbit that dies inside its hole should not stay inside the hole as a live rabbit
@@ -199,13 +190,15 @@ public abstract class Rabbit extends Animal{
         //only a rabbit that dies outside should become a carcass.
         if (currentState == AnimalState.ROAMING){
             Location currentLoc = world.getLocation(this);
+            this.isAlive = false;
             world.delete(this);
-            //TODO, carcasses should not have a mushroom by default.
-            world.setTile(currentLoc, new Carcass(20, true));
+            world.setTile(currentLoc, new Carcass(20, false));
         }
         else{
+            this.isAlive = false;
             world.delete(this);
         }
+        
     }
 
     public void setHome(Rabbithole r){
