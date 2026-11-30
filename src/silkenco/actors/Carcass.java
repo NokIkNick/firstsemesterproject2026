@@ -9,7 +9,7 @@ public class Carcass implements Actor{
     boolean hasMushroom;
     //Size should be between 10 and 100 depending on the animals size roughly.
     int size;
-    Carcass(int size, Boolean hasMushroom){
+    public Carcass(int size, Boolean hasMushroom){
        decayTimer = 60; 
        this.hasMushroom = hasMushroom;
        this.size = size;

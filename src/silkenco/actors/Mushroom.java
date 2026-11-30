@@ -9,7 +9,7 @@ public class Mushroom implements  Actor{
 
     int decayTimer;
     int spreadRange;
-    Mushroom(int decayTimer){
+    public Mushroom(int decayTimer){
         this.decayTimer = decayTimer;
         spreadRange = 3;
     }

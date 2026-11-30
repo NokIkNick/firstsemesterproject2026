@@ -296,8 +296,16 @@ public class AdultBear extends Bear implements IBreedable<AdultBear>, DynamicDis
 
     @Override
     public void die(World world) {
-        this.isAlive = false;
-        world.delete(this);
+        if (currentState == AnimalState.ROAMING){
+            Location currentLoc = world.getLocation(this);
+            this.isAlive = false;
+            world.delete(this);
+            world.setTile(currentLoc, new Carcass(60, false));
+        }
+        else{
+            this.isAlive = false;
+            world.delete(this);
+        }
     }
 
     @Override

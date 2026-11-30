@@ -6,12 +6,13 @@ import java.util.*;
 
 public class Grass implements Actor, NonBlocking{
     private int stepCounter = 0; 
+    Random r = new Random();
 
     @Override 
     public void act(World world){
         stepCounter++;
         
-        if (stepCounter < 20) {
+        if (stepCounter < r.nextInt(15,20)) {
             return; 
         }
 

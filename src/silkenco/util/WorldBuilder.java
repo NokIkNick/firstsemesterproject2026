@@ -22,6 +22,7 @@ import silkenco.actors.WolfPack;
 import silkenco.actors.BerryBush;
 import silkenco.nonblocking.Entrancehole;
 import silkenco.nonblocking.Rabbithole;
+import silkenco.nonblocking.WolfDen;
 import silkenco.util.io.SpawnInfo;
 import silkenco.util.io.WorldInfo;
 
@@ -47,6 +48,8 @@ public class WorldBuilder {
         program.setDisplayInformation(Carcass.class, new DisplayInformation(Color.magenta, "carcass"));
         program.setDisplayInformation(Mushroom.class, new DisplayInformation(Color.pink, "fungi"));
         program.setDisplayInformation(BerryBush.class, new DisplayInformation(Color.blue, "bush"));
+        program.setDisplayInformation(WolfDen.class, new DisplayInformation(Color.CYAN, "hole"));
+        
         return program;
     }
 
@@ -59,7 +62,7 @@ public class WorldBuilder {
      */
     public World buildWorld(World world, WorldInfo worldInfo){
         for (SpawnInfo spawn : worldInfo.spawns()) {
-            String type = spawn.type();
+            String type = spawn.type().trim();
             if(!isKnownType(type)){
                 System.out.println("No specification made for type: "+type);
                 continue;
@@ -100,7 +103,7 @@ public class WorldBuilder {
             for (int y = 0; y < world.getSize(); y++) {
                 Location location = new Location(x, y);
                 boolean free;
-                if(type.equals("rabbit") || type.equals("wolf") || type.equals("bear") || type.equals("bush")){
+                if(type.equals("rabbit") || type.equals("wolf") || type.equals("bear")||type.equals("carcass")||type.equals("carcass fungi")){
                     free = world.isTileEmpty(location);
                 }else{
                     free = !world.containsNonBlocking(location);
@@ -137,11 +140,19 @@ public class WorldBuilder {
                 BerryBush bush = new BerryBush();
                 world.setTile(location, bush);
                 break;
+            case "carcass":
+                Carcass carcass = new Carcass(35,false);
+                world.setTile(location, carcass);
+                break;
+            case "carcass fungi":
+                Carcass infcarcass = new Carcass(35,true);
+                world.setTile(location, infcarcass);
+                break;
         }
     }
 
     private boolean isKnownType(String type){
-        return type.equals("rabbit") || type.equals("grass") || type.equals("burrow") ||type.equals("wolf") || type.equals("bear") || type.equals("bush");
+        return type.equals("rabbit") || type.equals("grass") || type.equals("burrow") ||type.equals("wolf") || type.equals("bear") || type.equals("bush") || type.equals("carcass") || type.equals("carcass fungi");
         
     }
 

@@ -188,10 +188,17 @@ protected void die(World world) {
     if(pack.getHome()!= null){
         pack.getHome().removeFromDen(this);
     }
-    
     pack.removeWolf(this);
-
-    world.delete(this);
+    if (currentState == AnimalState.ROAMING){
+            Location currentLoc = world.getLocation(this);
+            this.isAlive = false;
+            world.delete(this);
+            world.setTile(currentLoc, new Carcass(20, false));
+        }
+        else{
+            this.isAlive = false;
+            world.delete(this);
+        }
 }
 
     protected void enterHome(World world){
