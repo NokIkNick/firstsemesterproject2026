@@ -27,6 +27,14 @@ public class Carcass implements Actor{
         hasMushroom = true;
     }
 
+    public int getSize(){
+        return size;
+    }
+
+    public boolean isInfected(){
+        return hasMushroom;
+    }
+
     private void doDecay(){
         decayTimer--;
         if (hasMushroom){
@@ -38,18 +46,8 @@ public class Carcass implements Actor{
         Location loc = world.getLocation(this);
         world.delete(this);
         if (hasMushroom){
-            world.setTile(loc, new Mushroom());
+            world.setTile(loc, new Mushroom(size*5));
         }
-        
-        
-    }
-
-    public int getSize(){
-        return size;
-    }
-
-    public boolean isInfected(){
-        return hasMushroom;
     }
 
     

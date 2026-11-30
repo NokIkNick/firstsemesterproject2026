@@ -9,9 +9,9 @@ public class Mushroom implements  Actor{
 
     int decayTimer;
     int spreadRange;
-    Mushroom(){
-        decayTimer = 60;
-        spreadRange = 2;
+    Mushroom(int decayTimer){
+        this.decayTimer = decayTimer;
+        spreadRange = 3;
     }
 
     public void act(World world){
@@ -39,8 +39,13 @@ public class Mushroom implements  Actor{
         }
         for(Carcass c:Carcasses){
             //if the carcass is within spread range
-            if(!(Locator.distanceTo(world, world.getLocation(this), world.getLocation(c))>spreadRange));
-                c.infect();
+            if(!(Locator.distanceTo(world, world.getLocation(this), world.getLocation(c))>spreadRange)){
+                if(!(c.isInfected())){
+                    c.infect();
+                }
+                
+            }
+                
         }
         
 

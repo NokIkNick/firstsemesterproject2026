@@ -11,7 +11,7 @@ public class Main {
 
     public static void main(String[] args) {
         WorldInfo worldInfo = fileIO.read("t1-2cde.txt");
-        Program program = worldBuilder.buildProgram(worldInfo.size(), 800, 1000);
+        Program program = worldBuilder.buildProgram(worldInfo.size(), 800, 100);
 
         worldBuilder.buildWorld(program.getWorld(), worldInfo);
 

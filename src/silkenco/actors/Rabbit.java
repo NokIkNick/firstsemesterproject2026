@@ -154,15 +154,14 @@ public abstract class Rabbit extends Animal{
             return false;
     }
 
-    /**
-     * Tries to move the Rabbit, by checking the empty surrounding tiles. If they are empty, the Rabbit moves randomly.
-     * @param world
-     */
 
     public void sleep(){
         currentEnergy = energy;
     }
-
+    /**
+     * Tries to move the Rabbit, by checking the empty surrounding tiles. If they are empty, the Rabbit moves randomly.
+     * @param world
+     */
     @Override
     protected void move(World world){
         Set<Location> emptyTiles = world.getEmptySurroundingTiles();
@@ -201,7 +200,7 @@ public abstract class Rabbit extends Animal{
         if (currentState == AnimalState.ROAMING){
             Location currentLoc = world.getLocation(this);
             world.delete(this);
-            //TODO Change back to false, true by default for testing purposes
+            //TODO, carcasses should not have a mushroom by default.
             world.setTile(currentLoc, new Carcass(20, true));
         }
         else{

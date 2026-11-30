@@ -13,7 +13,7 @@ public class Locator {
      * @param <T>
      * @param world
      * @param target any class
-     * @return A list of type <Object> containing all instances of target class, if no instances are present, returns null
+     * @return A list of type <T> containing all instances of target class, if no instances are present, returns null
      */
     public static <T> List<T> LocateAll(World world, Class<T> target){
         Set<Location> AllTiles = world.getSurroundingTiles(new Location(0, 0), world.getSize());
@@ -23,7 +23,7 @@ public class Locator {
         for(Location l: AllTiles){
             //since target does not have a value at runtime, instanceof is impossible to use like normal
             if (target.isInstance(world.getTile(l))){
-                //Unsafe downcasting
+                //downcasting
                 objects.add((T) world.getTile(l));
             }
         }
@@ -69,8 +69,8 @@ public class Locator {
      * @return The distance between location 1 and location 2 in the form of a double
      */
     public static double distanceTo(World world, Location origin, Location target){
-        int xdiff = origin.getX() - target.getX();
-        int ydiff = origin.getY() - target.getY();
+        int xdiff = Math.abs(origin.getX() - target.getX());
+        int ydiff = Math.abs(origin.getY() - target.getY());
         double distance = Math.sqrt(xdiff * xdiff + ydiff * ydiff);
         return distance;
     }
