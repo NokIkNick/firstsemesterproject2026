@@ -8,6 +8,8 @@ import org.junit.jupiter.api.Test;
 import itumulator.world.Location;
 import itumulator.world.World;
 
+import silkenco.enums.AnimalState;
+
 public class AdultWolfTest {
     World world;
     WolfPack pack;
@@ -162,4 +164,18 @@ public void adultWolfRegainsEnergyByEating(){
     assertTrue(wolf.currentEnergy == wolf.energy);
 }
 
+
+@Test 
+public void adultWolfRegainsEnergyBySleeping(){
+    AdultWolf wolf = new AdultWolf(pack);
+
+    world.setTile(new Location(0, 0), wolf);
+    world.setCurrentLocation(world.getLocation(wolf));
+
+    wolf.currentState = AnimalState.SLEEPING;
+
+    wolf.act(world);
+
+    assertTrue(wolf.currentEnergy == wolf.energy);
+}
 }

@@ -43,10 +43,11 @@ public abstract class Wolf extends Animal{
         hunger -= 4;
         return;
     }    
-        //TODO sov 10 steps evt. om natten fordi kanin
+        
         //hvis ulven sover får den strøm men kan stadig blive meee sulten
         if(currentState == AnimalState.SLEEPING){
             this.sleep();
+            //TODO sov 10 steps evt. om natten fordi kanin
             currentState = AnimalState.ROAMING;
             hunger -= 4;
             return;
