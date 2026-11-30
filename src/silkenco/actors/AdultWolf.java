@@ -3,55 +3,162 @@ package silkenco.actors;
 import itumulator.world.Location;
 import itumulator.world.World;
 import silkenco.nonblocking.WolfDen;
+import silkenco.enums.AnimalState;
+
+import java.util.*;
 
 public class AdultWolf extends Wolf implements IBreedable<AdultWolf>{
 private int reproductionTimer;
-private int diggingCooldown;
+private boolean isAlpha; 
 
     public AdultWolf(WolfPack pack){
         super(1, pack);
         this.reproductionTimer = 0;
-         this.diggingCooldown = 0;
+        
     }
     @Override
     public void act(World world){
-        if(this.diggingCooldown == 0 && super.home == null){
+
+        boolean asleep;
+
+        if(currentState == AnimalState.SLEEPING){
+            asleep = true;
+        }else{
+            asleep = false;
+        }
+
+        super.act(world);
+        //er ulv død?
+        if(!world.contains(this)) 
+            return;
+        if(this.reproductionTimer > 0){
+            this.reproductionTimer --;
+        }
+
+        if(asleep == true ||currentState == AnimalState.SLEEPING){
+            return;
+        }
+        //kun mr. alfa må bygge hule hvis flokken ikke har en
+        if(pack.getAlpha() == this && pack.getHome() == null){
             this.dig(world);
-        }  
-    }
+        }
 
-    public void move(World world){
+        if(reproductionTimer == 0 && currentState == AnimalState.HOME){
+            AdultWolf chosenMate = detectMate(world);
 
-    }
-
-    public void die(World world){
-
+            if(chosenMate != null){
+                this.reproduce(world, chosenMate);
+            }
+        }
     }
 
     private void dig(World world){
         Location location = world.getLocation(this);
+
         if(world.containsNonBlocking(location)){
             //CANT CREATE HOLE
             return;
         }
+        //ny hule tilhører the PACK
+        WolfDen den = new WolfDen(pack);
         
-        WolfDen den = new WolfDen();
-        super.home = den;
         den.makeDen(location, world);
-        this.diggingCooldown = 20;
+
+        pack.setHome(den);
 
     }
 
-    public void reproduce(World world, AdultWolf wolf){
-
+@Override
+public void reproduce(World world, AdultWolf chosenMate){
+    if(pack.getHome() == null){
+        return;
+    }
+    //dobbeltcheck om det er en passende partner
+    if(chosenMate == null || chosenMate == this){
+        return;
+    }
+    //er begge ulve i den samme hule
+    if(!pack.getHome().getWolves().contains(this)
+        || !pack.getHome().getWolves().contains(chosenMate)){
+        return;
     }
 
+    // dobbeltcheck samtykke
+    if(this.reproductionTimer != 0
+        || chosenMate.getReproductionTimer() != 0){
+        return;
+    }
 
-    public AdultWolf detectMate(World world){
+    //find et sted baby kan blive født
+    Set<Location> emptyLocationsSet =
+        world.getEmptySurroundingTiles(pack.getHome().getLocation());
+
+    //hvis der er crowded afbryder vi
+    if(emptyLocationsSet.isEmpty()){
+        return;
+    }
+
+    //putter ledige felter i en liste
+    List<Location> emptyLocations = new ArrayList<>(emptyLocationsSet);
+
+    //baby joiner flok
+    BabyWolf baby = new BabyWolf(pack);
+
+    //baby placeres udenfor hule
+    world.setTile(emptyLocations.get(
+        random.nextInt(emptyLocations.size())), baby);
+
+    //timer nulstilles
+    chosenMate.resetReproductionTimer();
+    this.resetReproductionTimer();
+}
+
+
+@Override
+public AdultWolf detectMate(World world){
+    if(pack.getHome() == null){
         return null;
     }
 
+    if(!pack.getHome().getWolves().contains(this)){
+        return null;
+    }
+    if(this.reproductionTimer != 0){
+        return null;
+    }
 
+    //kigger på ulvene der også er i hule
+    for(Wolf wolf : pack.getHome().getWolves()){
+        //partner skal være en anden ulv og myndig
+        if(wolf != this && wolf instanceof AdultWolf){
 
+            AdultWolf mate = (AdultWolf) wolf;
+
+            //giver partner samtykke
+            if(mate.getReproductionTimer() == 0){
+                return mate;
+            }
+        }
+    }
+
+    //hvis ingen andre ulve vil, returnerer den null://
+    return null;
+}
+
+    public void setAlpha(boolean isAlpha){
+        this.isAlpha = isAlpha; 
+    }
+
+    public boolean getIsAlpha(){
+        return this.isAlpha;
+    }
+
+    public int getReproductionTimer(){
+        return this.reproductionTimer;
+    }
+
+    public void resetReproductionTimer(){
+        this.reproductionTimer = 15;
+    }
 }
 
