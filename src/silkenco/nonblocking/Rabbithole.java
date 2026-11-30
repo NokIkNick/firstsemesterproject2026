@@ -52,7 +52,7 @@ public class Rabbithole implements NonBlocking{
                 locationy = locationy+movey;
             }
             //if location is not out of bounds
-            if (!(world.getSize()<locationx||world.getSize()<locationy||locationy<0||locationx<0)){
+            if (!(world.getSize()<=locationx||world.getSize()<=locationy||locationy<0||locationx<0)){
                 //makes the new hole
                 Location holeLoc = new Location(locationx,locationy);
                 makeEntrance(holeLoc, world);
