@@ -42,6 +42,31 @@ public class Territory {
         return found;
     }
 
+    /**
+     * Finds every object of the given type inside the territory.
+     * @param world
+     * @param type
+     * @return all objects of the type within the territory, can be empty.
+     */
+    public <T> Set<T> getAllInTerritory(World world, Class<T> type){
+        return world.getAll(type, territoryLocations);
+    }
+
+    /**
+     * Checks if this territory shares at least one tile with another territory.
+     * @param other
+     * @return true if the territories overlap.
+     */
+    public boolean intersects(Territory other){
+        if(other == null) return false;
+        for (Location location : other.getTerritoryLocations()) {
+            if(territoryLocations.contains(location)){
+                return true;
+            }
+        }
+        return false;
+    }
+
     public boolean isInTerritory(World world, Object object){
         return territoryLocations.contains(world.getLocation(object));
     }

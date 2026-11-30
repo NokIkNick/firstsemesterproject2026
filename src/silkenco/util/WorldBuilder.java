@@ -18,6 +18,7 @@ import silkenco.actors.AdultWolf;
 import silkenco.actors.Wolf;
 import silkenco.actors.WolfPack;
 import silkenco.actors.Bear;
+import silkenco.actors.BerryBush;
 import silkenco.nonblocking.Entrancehole;
 import silkenco.nonblocking.Rabbithole;
 import silkenco.util.io.SpawnInfo;
@@ -42,6 +43,7 @@ public class WorldBuilder {
         program.setDisplayInformation(Entrancehole.class, new DisplayInformation(Color.black, "hole-small"));
         program.setDisplayInformation(AdultWolf.class, new DisplayInformation(Color.gray, "wolf"));
         program.setDisplayInformation(AdultBear.class, new DisplayInformation(Color.yellow, "bear"));
+        program.setDisplayInformation(BerryBush.class, new DisplayInformation(Color.blue, "bush"));
         return program;
     }
 
@@ -128,11 +130,15 @@ public class WorldBuilder {
                 bear.setTerritory(territory);
                 world.setTile(location, bear);
                 break;
+            case "bush":
+                BerryBush bush = new BerryBush();
+                world.setTile(location, bush);
+                break;
         }
     }
 
     private boolean isKnownType(String type){
-        return type.equals("rabbit") || type.equals("grass") || type.equals("burrow")||type.equals("wolf")|| type.equals("bear");
+        return type.equals("rabbit") || type.equals("grass") || type.equals("burrow") ||type.equals("wolf") || type.equals("bear") || type.equals("bush");
         
     }
 

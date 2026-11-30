@@ -28,7 +28,15 @@ public abstract class Bear extends Animal{
         return territory;
     }
 
-    @Override 
+    /**
+     * How strong the bear is in a fight. A well fed, rested and healthy bear is stronger.
+     * @return the sum of hunger, current energy and health.
+     */
+    public int getFightingStrength(){
+        return this.hunger + this.currentEnergy + this.health;
+    }
+
+    @Override
     public void act(World world){
         this.age++;
         
@@ -60,8 +68,7 @@ public abstract class Bear extends Animal{
 
     /**
      * What the bear does on a normal step. Subclasses override this instead of act(),
-     * so the upkeep in act() (aging, hunger, dying, sleeping) always runs first.
-     * Default: wander around the territory.
+     * so the upkeep in act() (aging, hunger, dying, sleeping) always runs first. This was a pattern I thought we could use.
      * @param world
      */
     protected void behave(World world){
@@ -74,14 +81,14 @@ public abstract class Bear extends Animal{
         List<Location> surroundingLocations = new ArrayList<>(world.getEmptySurroundingTiles(world.getLocation(this)));
         List<Location> movableTiles = new ArrayList<>();
 
-        //Danner fællesmængde
+        //creating union.
         for (Location location : surroundingLocations) {
             if(territoryTiles.contains(location)){
                 movableTiles.add(location);
             }
         }
 
-        //Ingen tiles at flytte sig på.
+        //No free tiles to move to.
         if(movableTiles.isEmpty()) return;
 
         world.move(this, movableTiles.get(random.nextInt(movableTiles.size())));

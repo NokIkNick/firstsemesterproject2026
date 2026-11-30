@@ -6,4 +6,6 @@ public enum AnimalState {
     HOME,
     HUNTING,
     HOMEBOUND,
+    FORAGING,
+    DEFENDING,
 }
