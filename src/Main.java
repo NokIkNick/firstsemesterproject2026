@@ -11,7 +11,7 @@ public class Main {
 
     public static void main(String[] args) {
         WorldInfo worldInfo = fileIO.read("tf3-3ab.txt");
-        Program program = worldBuilder.buildProgram(worldInfo.size(), 800, 1000);
+        Program program = worldBuilder.buildProgram(worldInfo.size(), 800, 3000);
 
         worldBuilder.buildWorld(program.getWorld(), worldInfo);
 
