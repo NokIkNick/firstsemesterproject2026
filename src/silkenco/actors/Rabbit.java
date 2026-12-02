@@ -70,15 +70,17 @@ public abstract class Rabbit extends Animal{
             else{
                 //50% chance to make a new hole and leave through it
                 if (random.nextInt(2)==1 && this instanceof AdultRabbit){
-                    List<Entrancehole> oldEntrances = homeHole.getEntrances();
+                    //copy the list, getEntrances() returns the hole's own list which makeRanEntrance adds to
+                    List<Entrancehole> oldEntrances = new ArrayList<>(homeHole.getEntrances());
                     //make random entrance
                     homeHole.makeRanEntrance(ranEntrance.getlocation(), world, 2);
-                    List<Entrancehole> newEntrances = homeHole.getEntrances();
-                    for (Entrancehole e : oldEntrances) {
-                        if (!newEntrances.contains(e)){
+                    //leave through the new entrance, if one was made and nothing is standing on it
+                    for (Entrancehole e : homeHole.getEntrances()) {
+                        if (!oldEntrances.contains(e) && !e.isOccupied(world)){
                             e.leave(this, world);
+                            currentState = AnimalState.ROAMING;
+                            break;
                         }
-                        
                     }
                     
                 }
@@ -188,7 +190,7 @@ public abstract class Rabbit extends Animal{
         }
 
         //only a rabbit that dies outside should become a carcass.
-        if (currentState == AnimalState.ROAMING){
+        if (currentState == AnimalState.ROAMING && !this.getIsInfected()){
             Location currentLoc = world.getLocation(this);
             this.isAlive = false;
             world.delete(this);

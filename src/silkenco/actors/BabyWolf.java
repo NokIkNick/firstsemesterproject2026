@@ -1,40 +1,40 @@
 package silkenco.actors;
 
-import java.awt.Color;
-
-import itumulator.executable.DisplayInformation;
-import itumulator.executable.DynamicDisplayInformationProvider;
 import itumulator.world.Location;
 import itumulator.world.World;
 import silkenco.enums.AnimalState;
 
-public class BabyWolf extends Wolf implements DynamicDisplayInformationProvider {
+import java.awt.Color;
+import itumulator.executable.DisplayInformation;
+import itumulator.executable.DynamicDisplayInformationProvider;
+
+public class BabyWolf extends Wolf implements DynamicDisplayInformationProvider{
     public BabyWolf(WolfPack pack, boolean isInfected){
         super(0, pack, isInfected);
     }
 
-    @Override
-    protected void actNormal(World world){
-        super.actNormal(world);
-
-        //er du død
-        if(!world.contains(this)){
-            return;
-        }
-        if(currentState != AnimalState.ROAMING
-            || !world.isOnTile(this)){
-            return;
-        }
-        //vokser op når den er 10
-        if(this.getAge() >= 10){
-            this.grow(world);
-        }
-
-        // hvis alfa mangler, laver vi speed-aging på ældste baby til at blive alfa
-        else if(pack.getAlpha() == null && isOldestBaby()){
-            this.grow(world);
-        }
+@Override
+protected void behave(World world){
+    super.behave(world);
+    //is bebe alive
+    if(!world.contains(this)){
+        return;
     }
+    //baby skal være udenfor hule for at vokse
+    if(currentState != AnimalState.ROAMING
+        || !world.isOnTile(this)){
+        return;
+    }
+    //baby vokser efter 10 steps
+    if(this.getAge() >= 10){
+        this.grow(world);
+    }
+
+    //baby speedageing hvis der ikke er en alfa
+    else if(pack.getAlpha() == null && isOldestBaby()){
+        this.grow(world);
+    }
+}
 
     private boolean isOldestBaby(){
 
@@ -81,17 +81,17 @@ public class BabyWolf extends Wolf implements DynamicDisplayInformationProvider 
         world.delete(this);
     }
 
-    @Override
-    public DisplayInformation getInformation() {
-        if(isInfected){
-            if(currentState == AnimalState.SLEEPING){
-                return new DisplayInformation(Color.gray, "wolf-fungi-small-sleeping");
-            }
-            return new DisplayInformation(Color.gray, "wolf-fungi-small");
-        }
+@Override
+public DisplayInformation getInformation(){
+    if(isInfected){
         if(currentState == AnimalState.SLEEPING){
-            return new DisplayInformation(Color.gray, "wolf-small-sleeping");
+            return new DisplayInformation(Color.GREEN, "wolf-fungi-small-sleeping");
         }
-        return new DisplayInformation(Color.gray, "wolf-small");
+        return new DisplayInformation(Color.MAGENTA, "wolf-fungi-small");
     }
+    if(currentState == AnimalState.SLEEPING){
+        return new DisplayInformation(Color.GREEN, "wolf-small-sleeping");
+    }
+    return new DisplayInformation(Color.MAGENTA, "wolf-small");
+}    
 }

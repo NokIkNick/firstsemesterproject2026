@@ -1,5 +1,9 @@
 package silkenco.actors;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -9,6 +13,7 @@ import itumulator.world.Location;
 import itumulator.world.World;
 
 import silkenco.enums.AnimalState;
+import silkenco.nonblocking.WolfDen;
 
 public class AdultWolfTest {
     World world;
@@ -77,7 +82,6 @@ public void adultWolfMovesTowardsRabbit(){
 
     world.setCurrentLocation(world.getLocation(wolf));
 
-    wolf.hunt(world);
     wolf.hunt(world);
 
     Location location = world.getLocation(wolf);
@@ -172,10 +176,130 @@ public void adultWolfRegainsEnergyBySleeping(){
     world.setTile(new Location(0, 0), wolf);
     world.setCurrentLocation(world.getLocation(wolf));
 
+    wolf.currentEnergy = 20;
     wolf.currentState = AnimalState.SLEEPING;
 
     wolf.act(world);
 
     assertTrue(wolf.currentEnergy == wolf.getMaxEnergy());
+}
+@Test
+public void alphaWolfBuildsDen(){
+    AdultWolf wolf = new AdultWolf(pack, false);
+    world.setTile(new Location(2, 2), wolf);
+    world.setCurrentLocation(world.getLocation(wolf));
+
+    wolf.act(world);
+    assertNotNull(pack.getHome());
+}
+
+@Test
+public void adultWolfSleepsWhenExhausted(){
+    AdultWolf wolf = new AdultWolf(pack, false);
+    world.setTile(new Location(0, 0), wolf);
+    world.setCurrentLocation(world.getLocation(wolf));
+    wolf.currentEnergy = 0;
+
+    wolf.act(world);
+
+    // er ulven selv gået i seng?
+    assertTrue(wolf.currentState == AnimalState.SLEEPING);
+}
+@Test
+public void adultWolfEntersDen(){
+    AdultWolf wolf = new AdultWolf(pack, false);
+    Location location = new Location(2, 2);
+    world.setTile(location, wolf);
+    world.setCurrentLocation(location);
+
+    WolfDen den = new WolfDen(pack);
+    den.makeDen(location, world);
+    pack.setHome(den);
+
+    wolf.enterHome(world);
+
+    // ser at ulven er registreret i hulen
+    assertTrue(den.getWolves().contains(wolf));
+    assertTrue(wolf.currentState == AnimalState.HOME);
+    //ser om ulv er i verden på en flise
+    assertFalse(world.isOnTile(wolf));
+}
+@Test
+public void adultWolfLeavesDen(){
+    AdultWolf wolf = new AdultWolf(pack, false);
+    Location location = new Location(2, 2);
+    world.setTile(location, wolf);
+    world.setCurrentLocation(location);
+
+    WolfDen den = new WolfDen(pack);
+    den.makeDen(location, world);
+    pack.setHome(den);
+
+    wolf.enterHome(world);
+    //er ulv i hule
+    assertTrue(den.getWolves().contains(wolf));
+
+    wolf.leaveHome(world);
+
+    //er ulv gået ud igen
+    assertFalse(den.getWolves().contains(wolf));
+    //er ulv på en flise
+    assertTrue(world.isOnTile(wolf));
+    //står ulv på hulens ind/udgang
+    assertTrue(world.getLocation(wolf).equals(location));
+    //er ulv ROAMING
+    assertTrue(wolf.currentState == AnimalState.ROAMING);
+}
+@Test
+public void adultWolvesResetReproductionTimer(){
+    AdultWolf wolf1 = new AdultWolf(pack, false);
+    AdultWolf wolf2 = new AdultWolf(pack, false);
+
+    Location location = new Location(2, 2);
+    WolfDen den = new WolfDen(pack);
+    den.makeDen(location, world);
+    pack.setHome(den);
+    // ulv nr. 1 går ind
+    world.setTile(location, wolf1);
+    world.setCurrentLocation(location);
+    wolf1.enterHome(world);
+    // ulv nr. 1 går ind
+    world.setTile(location, wolf2);
+    world.setCurrentLocation(location);
+    wolf2.enterHome(world);
+
+    wolf1.reproduce(world, wolf2);
+    assertTrue(pack.getMembers().size() == 3);
+    assertTrue(pack.getMembers().get(2) instanceof BabyWolf);
+
+    assertEquals(15, wolf1.getReproductionTimer());
+    assertEquals(15, wolf2.getReproductionTimer());
+}
+@Test
+public void adultWolfCalculatesFightingStrength(){
+    AdultWolf wolf = new AdultWolf(pack, false);
+
+    wolf.hunger = 80;
+    wolf.currentEnergy = 60;
+    wolf.health = 90;
+
+    assertEquals(230, wolf.getFightingStrength());
+}
+@Test
+public void adultWolvesCannotReproduceWithoutDen(){
+    AdultWolf wolf1 = new AdultWolf(pack, false);
+    AdultWolf wolf2 = new AdultWolf(pack, false);
+
+    world.setTile(new Location(0, 0), wolf1);
+    world.setTile(new Location(1, 0), wolf2);
+    world.setCurrentLocation(world.getLocation(wolf1));
+
+    //fjerner hule
+    assertNull(pack.getHome());
+
+    wolf1.reproduce(world, wolf2);
+
+    //checker om der er en baby
+    assertEquals(2, pack.getMembers().size());
 }
 }

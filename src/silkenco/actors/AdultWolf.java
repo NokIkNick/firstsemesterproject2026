@@ -1,11 +1,12 @@
 package silkenco.actors;
 
 import itumulator.executable.DisplayInformation;
-import itumulator.executable.DynamicDisplayInformationProvider;
 import itumulator.world.Location;
 import itumulator.world.World;
 import silkenco.nonblocking.WolfDen;
 import silkenco.enums.AnimalState;
+import itumulator.executable.DynamicDisplayInformationProvider;
+
 
 import java.awt.Color;
 import java.util.*;
@@ -17,43 +18,45 @@ private boolean isAlpha;
     public AdultWolf(WolfPack pack, boolean isInfected){
         super(1, pack, isInfected);
         this.reproductionTimer = 0;
-        
     }
-    @Override
-    protected void actNormal(World world){
+@Override
+protected void behave(World world){
+    // nedtæller reproduktionstimeren når ulv er vågen
+    if(this.reproductionTimer > 0){
+        this.reproductionTimer--;
+    }
+    //slåskaaamp check
+    if(world.isOnTile(this)){
+    AdultWolf enemy = detectEnemy(world);
+    // 10% sans for at slås hvis der er en fjende tæt på
+    if(enemy != null && random.nextInt(10)==0){
+        this.fight(enemy, world);
+        return;
+    }
+}
+    super.behave(world);
 
-        boolean asleep;
+    //er jeg i live
+    if(!world.contains(this)){
+        return;
+    }
 
-        if(currentState == AnimalState.SLEEPING){
-            asleep = true;
-        }else{
-            asleep = false;
-        }
+    //ooga booga kun alfa må bygge hule
+    if(pack.getAlpha() == this && pack.getHome() == null
+        && world.isOnTile(this)){
+        this.dig(world);
+    }
 
-        super.actNormal(world);
-        //er ulv død?
-        if(!world.contains(this)) 
-            return;
-        if(this.reproductionTimer > 0){
-            this.reproductionTimer --;
-        }
+    //er ulv in the mood
+    if(reproductionTimer == 0 && currentState == AnimalState.HOME){
 
-        if(asleep == true ||currentState == AnimalState.SLEEPING){
-            return;
-        }
-        //kun mr. alfa må bygge hule hvis flokken ikke har en
-        if(pack.getAlpha() == this && pack.getHome() == null){
-            this.dig(world);
-        }
+        AdultWolf chosenMate = detectMate(world);
 
-        if(reproductionTimer == 0 && currentState == AnimalState.HOME){
-            AdultWolf chosenMate = detectMate(world);
-
-            if(chosenMate != null){
-                this.reproduce(world, chosenMate);
-            }
+        if(chosenMate != null){
+            this.reproduce(world, chosenMate);
         }
     }
+}
 
     private void dig(World world){
         Location location = world.getLocation(this);
@@ -166,10 +169,61 @@ public AdultWolf detectMate(World world){
 
     @Override
     public DisplayInformation getInformation() {
-        if(isInfected) 
-        return new DisplayInformation(Color.BLUE, "wolf-fungi");
-    
+        if(isInfected){
+            if(this.currentState == AnimalState.SLEEPING) return new DisplayInformation(Color.GREEN, "wolf-fungi-sleeping");
+            return new DisplayInformation(Color.BLUE, "wolf-fungi");
+        }
+        if(this.currentState == AnimalState.SLEEPING) return new DisplayInformation(Color.GREEN, "wolf-sleeping");
+
         return new DisplayInformation(Color.BLUE, "wolf");
     }
+
+protected AdultWolf detectEnemy(World world){
+    // locater fliser omkring ulven
+    Set<Location> surroundingTiles =
+        world.getSurroundingTiles(world.getLocation(this), 1);
+
+    // locater voksenulve på de omkringliggende fliser
+    Set<AdultWolf> nearbyWolves =
+        world.getAll(AdultWolf.class, surroundingTiles);
+
+    // checker de omkringliggende ulve ud...
+    for(AdultWolf wolf : nearbyWolves){
+
+        // er ulven fra en anden flok?
+        if(wolf != this && wolf.pack != this.pack){
+            return wolf;
+        }
+    }
+
+    // in case der ikke er fremmede ulve tæt på
+    return null;
+}
+public double getFightingStrength(){
+    return hunger + currentEnergy + health;
+}
+
+private void fight(AdultWolf enemy, World world){
+    // udregner begge ulves kampstyrke
+    double myStrength = this.getFightingStrength();
+    double enemyStrength = enemy.getFightingStrength();
+
+    // er denne ulv stærkest, dør modstanderen
+    if(myStrength > enemyStrength){
+        enemy.die(world);
+
+    //er modstanderen stærkest, dør denne ulv
+    }else if(myStrength < enemyStrength){
+        this.die(world);
+
+    // in case of samme kampstyrke vælges vinderen random
+    }else{
+        if(random.nextBoolean()){
+            enemy.die(world);
+        }else{
+            this.die(world);
+        }
+    }
+}
 }
 

@@ -13,6 +13,7 @@ import silkenco.actors.AdultBear;
 import silkenco.actors.AdultRabbit;
 import silkenco.actors.AdultWolf;
 import silkenco.actors.BabyRabbit;
+import silkenco.actors.BabyWolf;
 import silkenco.actors.Bear;
 import silkenco.actors.Carcass;
 import silkenco.actors.Grass;
@@ -49,7 +50,7 @@ public class WorldBuilder {
         program.setDisplayInformation(Mushroom.class, new DisplayInformation(Color.pink, "fungi"));
         program.setDisplayInformation(BerryBush.class, new DisplayInformation(Color.blue, "bush"));
         program.setDisplayInformation(WolfDen.class, new DisplayInformation(Color.CYAN, "hole"));
-        
+        program.setDisplayInformation(BabyWolf.class, new DisplayInformation(Color.MAGENTA, "wolf-small"));
         return program;
     }
 
@@ -67,13 +68,17 @@ public class WorldBuilder {
                 System.out.println("No specification made for type: "+type);
                 continue;
             }
-
+            //inde i loopet fordi så er det vel pr. linje?
+            WolfPack pack = null;
+            if(type.equals("wolf") || type.equals("cordyceps wolf")){
+                pack = new WolfPack();
+            }
             int amountToInstansiate = random.nextInt(spawn.min(), spawn.max() + 1);
             List<Location> freeLocations = findFreeLocations(world, type);
 
             // The first one goes to the given (x,y), if the file has one and it is free.
             if(spawn.hasLocation() && amountToInstansiate > 0 && freeLocations.remove(spawn.location())){
-                place(world, type, spawn.location());
+                place(world, type, spawn.location(), pack);
                 amountToInstansiate--;
             }
 
@@ -85,7 +90,7 @@ public class WorldBuilder {
             }
 
             for (int i = 0; i < amountToInstansiate; i++) {
-                place(world, type, freeLocations.get(i));
+                place(world, type, freeLocations.get(i), pack);
             }
         }
 
@@ -118,7 +123,7 @@ public class WorldBuilder {
         return freeLocations;
     }
 
-    private void place(World world, String type, Location location){
+    private void place(World world, String type, Location location, WolfPack pack){
         switch (type) {
             case "rabbit":
                 world.setTile(location, new AdultRabbit(false));
@@ -130,7 +135,7 @@ public class WorldBuilder {
                 new Rabbithole().makeEntrance(location, world);
                 break;
             case "wolf":
-                world.setTile(location, new AdultWolf(new WolfPack(), false));
+                world.setTile(location, new AdultWolf(pack, false));
                 break;
             case "bear":
                 Bear bear = new AdultBear(false);
@@ -154,7 +159,7 @@ public class WorldBuilder {
                 world.setTile(location, new AdultRabbit(true));
                 break;
             case "cordyceps wolf":
-                world.setTile(location, new AdultWolf(new WolfPack(), true));
+                world.setTile(location, new AdultWolf(pack, true));
                 break;
             case "cordyceps bear":
                 Bear infectedbear = new AdultBear(true);

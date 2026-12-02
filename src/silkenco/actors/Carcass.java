@@ -50,5 +50,14 @@ public class Carcass implements Actor{
         }
     }
 
+    public void getEaten(World world){
+    //gør kødklump én portion mindre 
+    size -= 25;
+    //hvis der er spist op er kød væk
+    if(size <= 0){
+        world.delete(this);
+    }
+}
+
     
 }

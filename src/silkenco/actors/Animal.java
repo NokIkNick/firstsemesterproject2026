@@ -1,5 +1,7 @@
 package silkenco.actors;
 
+import java.util.List;
+import java.util.Random;
 import java.util.Set;
 
 import itumulator.simulator.Actor;
@@ -24,6 +26,7 @@ public abstract class Animal implements Actor{
     protected final double INFECTION_TOLL = 0.1;
     protected static final double ENERGY_DECLINE_START = 0.5;
     protected static final double MIN_ENERGY_FRACTION = 0.5;
+    private Random random = new Random();
     
 
     public Animal(int hunger, int energy, int maxAge, int age, int health, boolean isInfected){
@@ -124,7 +127,7 @@ public abstract class Animal implements Actor{
         //infected animals are always out roaming, so they die in the open (and leave a carcass)
         currentState = AnimalState.ROAMING;
 
-        Animal closest = findClosestOfSpecies(world);
+        Animal closest = findClosestNonInfectedOfSpecies(world);
         if(closest == null){
             move(world);
             return;
@@ -145,7 +148,7 @@ public abstract class Animal implements Actor{
     protected boolean upkeep(World world){
         if(this.hunger <= 0 || this.age > this.maxAge || this.health <= 0){
 
-            if(isInfected){
+            if(isInfected && random.nextInt(0,2) == 1){
                 spreadSpores(world);
             }
 
@@ -169,12 +172,15 @@ public abstract class Animal implements Actor{
      * Finds the closest other animal of the same species that is on the map.
      * @return the closest one, or null if there are none.
      */
-    protected Animal findClosestOfSpecies(World world){
+    protected Animal findClosestNonInfectedOfSpecies(World world){
         Location here = world.getLocation(this);
         //surrounding tiles never include our own tile, so we never find ourselves
         Set<Location> tiles = world.getSurroundingTiles(here, world.getSize());
         Set<? extends Animal> sameSpecies = world.getAll(getSpecies(), tiles);
-        return Locator.locateClosestFromCollection(world, here, sameSpecies);
+
+        //This is a java stream, if you're reading this, and you don't know what that is, look it up in the docs :)
+        List<? extends Animal> nonInfected = sameSpecies.stream().filter(a -> !a.getIsInfected()).toList();
+        return Locator.locateClosestFromCollection(world, here, nonInfected);
     }
 
     protected void spreadSpores(World world){
