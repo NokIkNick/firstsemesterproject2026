@@ -38,7 +38,7 @@ public class WolfDen implements NonBlocking {
     //Går ud af hulen
     public void leaveDen(Wolf wolf, World world){
         //er ulven allerede i hulen lol
-        if(WolvesAtHome.contains(wolf)){
+        if(!WolvesAtHome.contains(wolf)){
             return;
         }
 
@@ -47,7 +47,7 @@ public class WolfDen implements NonBlocking {
             return;
         }
         //teleport
-        world.setTile(location, world);
+        world.setTile(location, wolf);
         removeFromDen(wolf);
     }
     //Går ind i hulen
