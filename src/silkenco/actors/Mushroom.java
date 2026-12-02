@@ -9,7 +9,7 @@ public class Mushroom implements  Actor{
 
     int decayTimer;
     int spreadRange;
-    Mushroom(int decayTimer){
+    public Mushroom(int decayTimer){
         this.decayTimer = decayTimer;
         spreadRange = 3;
     }
@@ -32,7 +32,7 @@ public class Mushroom implements  Actor{
     }
 
     private void trySpread(World world){
-        List<Carcass> Carcasses = Locator.LocateAll(world, Carcass.class);
+        List<Carcass> Carcasses = Locator.locateAll(world, Carcass.class);
         //Method locate all returns null if there are no carcassses, so a check is in order to return if no carcasses are present.
         if (Carcasses == null){
             return;

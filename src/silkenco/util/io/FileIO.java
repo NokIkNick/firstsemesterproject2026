@@ -50,28 +50,58 @@ public class FileIO {
         if(parts.length < 2 || parts.length > 3){
             throw new IllegalArgumentException("Invalid line in world file: \"" + line + "\"");
         }
+        String type = "";
+        String amount = null;
+        for (String part:parts){
+            //if the string does not contain a number, it must be a part of the name.
+            if(!(part.matches(".*\\d.*"))){
+                type = type + " " + part;
+            }
+            else if (!(part.matches("[(].*"))){
+                amount = part;
+            }
+        }
+        type.trim();
 
-        String type = parts[0];
+
+        
+
+        
 
         int min;
         int max;
-        if(parts[1].contains("-")){
-            String[] range = parts[1].split("-");
+        if(amount.contains("-")){
+            String[] range = amount.split("-");
             min = Integer.parseInt(range[0]);
             max = Integer.parseInt(range[1]);
         }else{
-            min = Integer.parseInt(parts[1]);
+            min = Integer.parseInt(amount);
             max = min;
         }
 
         Location location = null;
-        if(parts.length == 3){
-            location = parseLocation(parts[2]);
+        if(parts.length >= 3){
+            for (String part:parts){
+                if (isLocation(part)){
+                    location = parseLocation(part);
+                }
+            }  
         }
 
         return new SpawnInfo(type, min, max, location);
     }
 
+
+    private boolean isLocation(String s){
+        if (s.matches("[(].*")){
+            return true;
+        }
+        else{
+            return false;
+        }
+            
+
+    }
     /**
      * Turns "(3,5)" into a Location.
      */

@@ -16,7 +16,11 @@ import org.junit.jupiter.api.Test;
 
 import itumulator.world.Location;
 import itumulator.world.World;
+import silkenco.actors.AdultBear;
 import silkenco.actors.AdultRabbit;
+import silkenco.actors.AdultWolf;
+import silkenco.actors.BerryBush;
+import silkenco.actors.Grass;
 import silkenco.nonblocking.Entrancehole;
 import silkenco.util.io.SpawnInfo;
 import silkenco.util.io.WorldInfo;
@@ -100,9 +104,77 @@ public class WorldBuilderTest {
 
     @Test
     public void unknownTypeIsSkipped() {
-        WorldInfo info = new WorldInfo(5, List.of(new SpawnInfo("wolf", 2, 2, null)));
+        //Wolf er en kendt type nu, så vi bruger noget der ikke findes.
+        WorldInfo info = new WorldInfo(5, List.of(new SpawnInfo("dragon", 2, 2, null)));
 
         assertTrue(worldBuilder.buildWorld(world, info).getEntities().isEmpty());
+    }
+
+    @Test
+    public void allKnownTypesArePlaced() {
+        WorldInfo info = new WorldInfo(5, List.of(
+            new SpawnInfo("grass", 1, 1, null),
+            new SpawnInfo("wolf", 1, 1, null),
+            new SpawnInfo("bear", 1, 1, null),
+            new SpawnInfo("bush", 1, 1, null)));
+
+        World result = worldBuilder.buildWorld(world, info);
+
+        //Én af hver.
+        assertEquals(1, countNonBlocking(result, Grass.class));
+        assertEquals(1, result.getAll(AdultWolf.class, allTiles()).size());
+        assertEquals(1, result.getAll(AdultBear.class, allTiles()).size());
+        assertEquals(1, result.getAll(BerryBush.class, allTiles()).size());
+    }
+
+    @Test
+    public void grassCanShareTileWithRabbit() {
+        //Verden fyldes helt op med både kaniner og græs.
+        WorldInfo info = new WorldInfo(5, List.of(
+            new SpawnInfo("rabbit", 25, 25, null),
+            new SpawnInfo("grass", 25, 25, null)));
+
+        World result = worldBuilder.buildWorld(world, info);
+
+        assertEquals(50, result.getEntities().size());
+        assertEquals(25, countNonBlocking(result, Grass.class));
+    }
+
+    @Test
+    public void bushIsNotPlacedOnAnimal() {
+        //Verden er fuld af kaniner, så der er ikke plads til en busk.
+        WorldInfo info = new WorldInfo(5, List.of(
+            new SpawnInfo("rabbit", 25, 25, null),
+            new SpawnInfo("bush", 1, 1, null)));
+
+        World result = worldBuilder.buildWorld(world, info);
+
+        assertTrue(result.getAll(BerryBush.class, allTiles()).isEmpty());
+        assertEquals(25, result.getEntities().size());
+    }
+
+    @Test
+    public void takenLocationPlacesSomewhereElse() {
+        Location location = new Location(3, 4);
+        AdultRabbit blocker = new AdultRabbit();
+        world.setTile(location, blocker);
+
+        WorldInfo info = new WorldInfo(5, List.of(new SpawnInfo("rabbit", 1, 1, location)));
+        World result = worldBuilder.buildWorld(world, info);
+
+        //Feltet er optaget, så den nye kanin havner et andet sted.
+        assertEquals(2, result.getEntities().size());
+        assertSame(blocker, result.getTile(location));
+    }
+
+    private int countNonBlocking(World w, Class<?> type) {
+        int count = 0;
+        for (Location l : allTiles()) {
+            if (type.isInstance(w.getNonBlocking(l))) {
+                count++;
+            }
+        }
+        return count;
     }
 
     private Set<Location> allTiles() {
