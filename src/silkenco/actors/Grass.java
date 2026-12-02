@@ -12,7 +12,7 @@ public class Grass implements Actor, NonBlocking{
     public void act(World world){
         stepCounter++;
         
-        if (stepCounter < r.nextInt(15,20)) {
+        if (stepCounter < r.nextInt(20,25)) {
             return; 
         }
 

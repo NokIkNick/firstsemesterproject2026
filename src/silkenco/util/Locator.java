@@ -15,7 +15,7 @@ public class Locator {
      * @param target any class
      * @return A list of type <T> containing all instances of target class, if no instances are present, returns null
      */
-    public static <T> List<T> LocateAll(World world, Class<T> target){
+    public static <T> List<T> locateAll(World world, Class<T> target){
         Set<Location> AllTiles = world.getSurroundingTiles(new Location(0, 0), world.getSize());
         AllTiles.add(new Location(0, 0));
         List<T> objects = new ArrayList<>();
