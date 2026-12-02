@@ -23,7 +23,7 @@ public class AdultBearTest {
 
     //Laver en bjørn med territorie rundt om center, og sætter den på location.
     private AdultBear placeBear(Location center, int range, Location location){
-        AdultBear bear = new AdultBear();
+        AdultBear bear = new AdultBear(false);
         bear.setTerritory(new Territory(center, bear, range, world));
         world.setTile(location, bear);
         return bear;
@@ -32,7 +32,7 @@ public class AdultBearTest {
     @Test
     public void bearKillsRabbitInTerritory(){
         AdultBear bear = placeBear(new Location(3, 3), 2, new Location(3, 3));
-        AdultRabbit rabbit = new AdultRabbit();
+        AdultRabbit rabbit = new AdultRabbit(false);
         world.setTile(new Location(5, 5), rabbit);
 
         //Går hen til kaninen og dræber den i samme tur.
@@ -46,7 +46,7 @@ public class AdultBearTest {
     @Test
     public void bearKillsWolfInTerritory(){
         AdultBear bear = placeBear(new Location(3, 3), 1, new Location(3, 3));
-        AdultWolf wolf = new AdultWolf(new WolfPack());
+        AdultWolf wolf = new AdultWolf(new WolfPack(), false);
         world.setTile(new Location(4, 4), wolf);
 
         bear.act(world);
@@ -58,7 +58,7 @@ public class AdultBearTest {
     @Test
     public void bearChasesRabbit(){
         AdultBear bear = placeBear(new Location(3, 3), 3, new Location(3, 3));
-        AdultRabbit rabbit = new AdultRabbit();
+        AdultRabbit rabbit = new AdultRabbit(false);
         world.setTile(new Location(6, 6), rabbit);
 
         bear.act(world);
@@ -111,7 +111,7 @@ public class AdultBearTest {
         bear.act(world);
 
         //En kanin dukker op mens bjørnen er på vej til busken.
-        world.setTile(new Location(0, 6), new AdultRabbit());
+        world.setTile(new Location(0, 6), new AdultRabbit(false));
         bear.act(world);
 
         assertEquals(AnimalState.HUNTING, bear.getCurrentState());
@@ -165,7 +165,7 @@ public class AdultBearTest {
     public void bearPrefersPreyOverBerries(){
         AdultBear bear = placeBear(new Location(3, 3), 3, new Location(3, 3));
         world.setTile(new Location(4, 3), new BerryBush());
-        AdultRabbit rabbit = new AdultRabbit();
+        AdultRabbit rabbit = new AdultRabbit(false);
         world.setTile(new Location(6, 6), rabbit);
 
         bear.setHunger(50);
@@ -179,7 +179,7 @@ public class AdultBearTest {
     @Test
     public void veryHungryBearHuntsOutsideTerritory(){
         AdultBear bear = placeBear(new Location(1, 1), 1, new Location(1, 1));
-        AdultRabbit rabbit = new AdultRabbit();
+        AdultRabbit rabbit = new AdultRabbit(false);
         world.setTile(new Location(5, 5), rabbit);
 
         //Kaninen er udenfor territoriet, men bjørnen er meget sulten.
@@ -193,7 +193,7 @@ public class AdultBearTest {
     @Test
     public void bearDoesNotLeaveTerritoryWhenNotHungry(){
         AdultBear bear = placeBear(new Location(1, 1), 1, new Location(1, 1));
-        world.setTile(new Location(5, 5), new AdultRabbit());
+        world.setTile(new Location(5, 5), new AdultRabbit(false));
 
         bear.act(world);
 

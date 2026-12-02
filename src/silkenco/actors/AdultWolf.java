@@ -1,23 +1,26 @@
 package silkenco.actors;
 
+import itumulator.executable.DisplayInformation;
+import itumulator.executable.DynamicDisplayInformationProvider;
 import itumulator.world.Location;
 import itumulator.world.World;
 import silkenco.nonblocking.WolfDen;
 import silkenco.enums.AnimalState;
 
+import java.awt.Color;
 import java.util.*;
 
-public class AdultWolf extends Wolf implements IBreedable<AdultWolf>{
+public class AdultWolf extends Wolf implements IBreedable<AdultWolf>, DynamicDisplayInformationProvider{
 private int reproductionTimer;
 private boolean isAlpha; 
 
-    public AdultWolf(WolfPack pack){
-        super(1, pack);
+    public AdultWolf(WolfPack pack, boolean isInfected){
+        super(1, pack, isInfected);
         this.reproductionTimer = 0;
         
     }
     @Override
-    public void act(World world){
+    protected void actNormal(World world){
 
         boolean asleep;
 
@@ -27,7 +30,7 @@ private boolean isAlpha;
             asleep = false;
         }
 
-        super.act(world);
+        super.actNormal(world);
         //er ulv død?
         if(!world.contains(this)) 
             return;
@@ -102,7 +105,7 @@ public void reproduce(World world, AdultWolf chosenMate){
     List<Location> emptyLocations = new ArrayList<>(emptyLocationsSet);
 
     //baby joiner flok
-    BabyWolf baby = new BabyWolf(pack);
+    BabyWolf baby = new BabyWolf(pack, this.isInfected);
 
     //baby placeres udenfor hule
     world.setTile(emptyLocations.get(
@@ -159,6 +162,14 @@ public AdultWolf detectMate(World world){
 
     public void resetReproductionTimer(){
         this.reproductionTimer = 15;
+    }
+
+    @Override
+    public DisplayInformation getInformation() {
+        if(isInfected) 
+        return new DisplayInformation(Color.BLUE, "wolf-fungi");
+    
+        return new DisplayInformation(Color.BLUE, "wolf");
     }
 }
 

@@ -1,17 +1,21 @@
 package silkenco.actors;
 
+import java.awt.Color;
+
+import itumulator.executable.DisplayInformation;
+import itumulator.executable.DynamicDisplayInformationProvider;
 import itumulator.world.Location;
 import itumulator.world.World;
 import silkenco.enums.AnimalState;
 
-public class BabyWolf extends Wolf {
-    public BabyWolf(WolfPack pack){
-        super(0, pack);
+public class BabyWolf extends Wolf implements DynamicDisplayInformationProvider {
+    public BabyWolf(WolfPack pack, boolean isInfected){
+        super(0, pack, isInfected);
     }
 
     @Override
-    public void act(World world){
-        super.act(world);
+    protected void actNormal(World world){
+        super.actNormal(world);
 
         //er du død
         if(!world.contains(this)){
@@ -62,7 +66,7 @@ public class BabyWolf extends Wolf {
         pack.removeWolf(this);
 
         //ny woksen i samme flok
-        AdultWolf adult = new AdultWolf(pack);
+        AdultWolf adult = new AdultWolf(pack, this.isInfected);
 
         //overfør egenskaber til ny body
         adult.setAge(this.getAge());
@@ -75,5 +79,19 @@ public class BabyWolf extends Wolf {
 
         //slet baby
         world.delete(this);
+    }
+
+    @Override
+    public DisplayInformation getInformation() {
+        if(isInfected){
+            if(currentState == AnimalState.SLEEPING){
+                return new DisplayInformation(Color.gray, "wolf-fungi-small-sleeping");
+            }
+            return new DisplayInformation(Color.gray, "wolf-fungi-small");
+        }
+        if(currentState == AnimalState.SLEEPING){
+            return new DisplayInformation(Color.gray, "wolf-small-sleeping");
+        }
+        return new DisplayInformation(Color.gray, "wolf-small");
     }
 }

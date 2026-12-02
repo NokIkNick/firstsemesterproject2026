@@ -16,8 +16,8 @@ public abstract class Bear extends Animal{
     //max age measured in in-game days
     private static final int MAX_AGE_DAYS = 20;
 
-    public Bear(int age){
-        super(100, 100, MAX_AGE_DAYS * World.getTotalDayDuration(), age, 100);
+    public Bear(int age, boolean isInfected){
+        super(100, 100, MAX_AGE_DAYS * World.getTotalDayDuration(), age, 100, isInfected);
     }
 
     public void setTerritory(Territory territory) {
@@ -32,16 +32,17 @@ public abstract class Bear extends Animal{
      * How strong the bear is in a fight. A well fed, rested and healthy bear is stronger.
      * @return the sum of hunger, current energy and health.
      */
-    public int getFightingStrength(){
+    public double getFightingStrength(){
         return this.hunger + this.currentEnergy + this.health;
     }
 
     @Override
-    public void act(World world){
-        this.age++;
-        
-        if(this.hunger <= 0 || this.age > this.maxAge){
-            this.die(world);
+    protected void actNormal(World world){
+        //aging, infection toll and dying from hunger/age/health are handled in Animal
+        super.actNormal(world);
+
+        //the bear may have died in super.actNormal(); a dead bear must not keep acting.
+        if(!this.isAlive){
             return;
         }
 
@@ -97,4 +98,9 @@ public abstract class Bear extends Animal{
 
     @Override 
     public abstract void die(World world);
+
+    @Override
+    protected Class<? extends Animal> getSpecies() {
+        return Bear.class;
+    }
 }

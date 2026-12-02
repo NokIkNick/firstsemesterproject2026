@@ -22,7 +22,7 @@ public class AdultWolfTest {
 
     @Test
     public void adultWolfDiesOfHunger(){
-        AdultWolf wolf = new AdultWolf(pack);
+        AdultWolf wolf = new AdultWolf(pack, false);
 
         world.setTile(new Location(0, 0), wolf);
         //udgangspunkt placering
@@ -37,8 +37,8 @@ public class AdultWolfTest {
 
     @Test
     public void adultWolfFollowsAlpha(){
-        AdultWolf alpha = new AdultWolf(pack);
-        AdultWolf wolf = new AdultWolf(pack);
+        AdultWolf alpha = new AdultWolf(pack, false);
+        AdultWolf wolf = new AdultWolf(pack, false);
 
         world.setTile(new Location(0, 0), alpha);
         world.setTile(new Location(3, 3), wolf);
@@ -55,8 +55,8 @@ public class AdultWolfTest {
 
 @Test
     public void adultWolfFindsRabbit(){
-        AdultWolf wolf = new AdultWolf(pack);
-        AdultRabbit rabbit = new AdultRabbit();
+        AdultWolf wolf = new AdultWolf(pack, false);
+        AdultRabbit rabbit = new AdultRabbit(false);
 
         world.setTile(new Location(0, 0), wolf);
         world.setTile(new Location(3, 3), rabbit);
@@ -69,8 +69,8 @@ public class AdultWolfTest {
 }
 @Test
 public void adultWolfMovesTowardsRabbit(){
-    AdultWolf wolf = new AdultWolf(pack);
-    AdultRabbit rabbit = new AdultRabbit();
+    AdultWolf wolf = new AdultWolf(pack, false);
+    AdultRabbit rabbit = new AdultRabbit(false);
 
     world.setTile(new Location(0, 0), wolf);
     world.setTile(new Location(3, 3), rabbit);
@@ -88,8 +88,8 @@ public void adultWolfMovesTowardsRabbit(){
 
 @Test
 public void adultWolfEatsRabbit(){
-    AdultWolf wolf = new AdultWolf(pack);
-    AdultRabbit rabbit = new AdultRabbit();
+    AdultWolf wolf = new AdultWolf(pack, false);
+    AdultRabbit rabbit = new AdultRabbit(false);
     //spawn
     world.setTile(new Location(0, 0), wolf);
     world.setTile(new Location(1, 1), rabbit);
@@ -108,7 +108,7 @@ public void adultWolfEatsRabbit(){
 
 @Test
 public void adultWolfUsesEnergy(){
-    AdultWolf wolf = new AdultWolf(pack);
+    AdultWolf wolf = new AdultWolf(pack, false);
 
     world.setTile(new Location(0, 0), wolf);
     world.setCurrentLocation(world.getLocation(wolf));
@@ -125,7 +125,7 @@ public void adultWolfUsesEnergy(){
 
 @Test
 public void adultWolfEnergyDoesNotBecomeNegative(){
-    AdultWolf wolf = new AdultWolf(pack);
+    AdultWolf wolf = new AdultWolf(pack, false);
 
     world.setTile(new Location(0, 0), wolf);
     world.setCurrentLocation(world.getLocation(wolf));
@@ -142,8 +142,8 @@ public void adultWolfEnergyDoesNotBecomeNegative(){
 
 @Test
 public void adultWolfRegainsEnergyByEating(){
-    AdultWolf wolf = new AdultWolf(pack);
-    AdultRabbit rabbit = new AdultRabbit();
+    AdultWolf wolf = new AdultWolf(pack, false);
+    AdultRabbit rabbit = new AdultRabbit(false);
 
     world.setTile(new Location(0, 0), wolf);
     world.setTile(new Location(1, 1), rabbit);
@@ -161,13 +161,13 @@ public void adultWolfRegainsEnergyByEating(){
     wolf.hunt(world);
 
     // checker at ulvens energi er BACK
-    assertTrue(wolf.currentEnergy == wolf.energy);
+    assertTrue(wolf.currentEnergy == wolf.getMaxEnergy());
 }
 
 
 @Test 
 public void adultWolfRegainsEnergyBySleeping(){
-    AdultWolf wolf = new AdultWolf(pack);
+    AdultWolf wolf = new AdultWolf(pack, false);
 
     world.setTile(new Location(0, 0), wolf);
     world.setCurrentLocation(world.getLocation(wolf));
@@ -176,6 +176,6 @@ public void adultWolfRegainsEnergyBySleeping(){
 
     wolf.act(world);
 
-    assertTrue(wolf.currentEnergy == wolf.energy);
+    assertTrue(wolf.currentEnergy == wolf.getMaxEnergy());
 }
 }

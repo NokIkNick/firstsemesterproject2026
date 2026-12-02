@@ -24,7 +24,7 @@ public class BabyRabbitTest {
 
     @Test
     public void babyRabbitGrowsUp(){
-        BabyRabbit babyRabbit = new BabyRabbit();
+        BabyRabbit babyRabbit = new BabyRabbit(false);
         world.setTile(new Location(0, 0), babyRabbit);
         world.setCurrentLocation(world.getLocation(babyRabbit));
 
@@ -60,7 +60,7 @@ public class BabyRabbitTest {
 
     @Test
     public void grownRabbitKeepsHomeAndLocation(){
-        BabyRabbit babyRabbit = new BabyRabbit();
+        BabyRabbit babyRabbit = new BabyRabbit(false);
         Rabbithole hole = new Rabbithole();
         Location location = new Location(2, 2);
         world.setTile(location, babyRabbit);
@@ -79,7 +79,7 @@ public class BabyRabbitTest {
 
     @Test
     public void babyRabbitDoesNotDig(){
-        BabyRabbit babyRabbit = new BabyRabbit();
+        BabyRabbit babyRabbit = new BabyRabbit(false);
         Location location = new Location(0, 0);
         world.setTile(location, babyRabbit);
         world.setCurrentLocation(location);

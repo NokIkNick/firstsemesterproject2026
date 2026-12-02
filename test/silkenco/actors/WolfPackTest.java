@@ -15,8 +15,8 @@ public class WolfPackTest {
 
     @Test
     public void wolvesAreAddedToPack(){
-        AdultWolf wolf = new AdultWolf(pack);
-        AdultWolf wolf2 = new AdultWolf(pack);
+        AdultWolf wolf = new AdultWolf(pack, false);
+        AdultWolf wolf2 = new AdultWolf(pack, false);
 
         assertTrue(pack.getMembers().contains(wolf));
         assertTrue(pack.getMembers().contains(wolf2));
@@ -25,16 +25,16 @@ public class WolfPackTest {
 
     @Test
     public void adultWolfBecomesAlpha(){
-        AdultWolf wolf = new AdultWolf(pack);
-        AdultWolf wolf2 = new AdultWolf(pack);
+        AdultWolf wolf = new AdultWolf(pack, false);
+        AdultWolf wolf2 = new AdultWolf(pack, false);
 
         assertTrue(pack.getAlpha() == wolf);
     }
 
     @Test
     public void wolfIsRemovedFromPack(){
-        AdultWolf wolf = new AdultWolf(pack);
-        AdultWolf wolf2 = new AdultWolf(pack);
+        AdultWolf wolf = new AdultWolf(pack, false);
+        AdultWolf wolf2 = new AdultWolf(pack, false);
 
         pack.removeWolf(wolf2);
 
@@ -44,8 +44,8 @@ public class WolfPackTest {
 
     @Test
     public void packChoosesNewAlpha(){
-        AdultWolf wolf = new AdultWolf(pack);
-        AdultWolf wolf2 = new AdultWolf(pack);
+        AdultWolf wolf = new AdultWolf(pack, false);
+        AdultWolf wolf2 = new AdultWolf(pack, false);
 
         pack.removeWolf(wolf);
 
@@ -55,7 +55,7 @@ public class WolfPackTest {
 
     @Test
     public void emptyPackHasNoAlpha(){
-        AdultWolf wolf = new AdultWolf(pack);
+        AdultWolf wolf = new AdultWolf(pack, false);
 
         pack.removeWolf(wolf);
 

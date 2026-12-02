@@ -156,7 +156,7 @@ public class WorldBuilderTest {
     @Test
     public void takenLocationPlacesSomewhereElse() {
         Location location = new Location(3, 4);
-        AdultRabbit blocker = new AdultRabbit();
+        AdultRabbit blocker = new AdultRabbit(false);
         world.setTile(location, blocker);
 
         WorldInfo info = new WorldInfo(5, List.of(new SpawnInfo("rabbit", 1, 1, location)));

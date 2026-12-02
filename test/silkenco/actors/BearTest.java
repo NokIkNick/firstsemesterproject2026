@@ -21,7 +21,7 @@ public class BearTest {
 
     //Bear er abstrakt, så vi tester med en AdultBear der har et territorie.
     private AdultBear placeBear(Location location, int range){
-        AdultBear bear = new AdultBear();
+        AdultBear bear = new AdultBear(false);
         bear.setTerritory(new Territory(location, bear, range, world));
         world.setTile(location, bear);
         return bear;
@@ -42,8 +42,8 @@ public class BearTest {
     public void bearDiesOfOldAge(){
         Bear bear = placeBear(new Location(3, 3), 1);
 
-        //En tur før max alder, stadig i live.
-        bear.setAge(bear.getMaxAge() - 1);
+        //Præcis max alder er stadig ok.
+        bear.setAge(bear.getMaxAge());
         bear.act(world);
         assertTrue(world.contains(bear));
 
@@ -72,7 +72,7 @@ public class BearTest {
 
         //Den sover, har fået energien tilbage og har ikke flyttet sig.
         assertEquals(AnimalState.SLEEPING, bear.getCurrentState());
-        assertEquals(bear.energy, bear.currentEnergy);
+        assertEquals(bear.getMaxEnergy(), bear.currentEnergy);
         assertEquals(new Location(3, 3), world.getLocation(bear));
     }
 

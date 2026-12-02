@@ -103,7 +103,9 @@ public class WorldBuilder {
             for (int y = 0; y < world.getSize(); y++) {
                 Location location = new Location(x, y);
                 boolean free;
-                if(type.equals("rabbit") || type.equals("wolf") || type.equals("bear")||type.equals("carcass")||type.equals("carcass fungi")){
+                if(type.equals("rabbit") || type.equals("wolf") || type.equals("bear") || type.equals("carcass")
+                        || type.equals("carcass fungi") || type.equals("cordyceps rabbit") || type.equals("cordyceps wolf")
+                        || type.equals("bush") || type.equals("cordyceps bear")){
                     free = world.isTileEmpty(location);
                 }else{
                     free = !world.containsNonBlocking(location);
@@ -119,7 +121,7 @@ public class WorldBuilder {
     private void place(World world, String type, Location location){
         switch (type) {
             case "rabbit":
-                world.setTile(location, new AdultRabbit());
+                world.setTile(location, new AdultRabbit(false));
                 break;
             case "grass":
                 world.setTile(location, new Grass());
@@ -128,10 +130,10 @@ public class WorldBuilder {
                 new Rabbithole().makeEntrance(location, world);
                 break;
             case "wolf":
-                world.setTile(location, new AdultWolf(new WolfPack()));
+                world.setTile(location, new AdultWolf(new WolfPack(), false));
                 break;
             case "bear":
-                Bear bear = new AdultBear();
+                Bear bear = new AdultBear(false);
                 Territory territory = new Territory(location, bear, 2, world);
                 bear.setTerritory(territory);
                 world.setTile(location, bear);
@@ -148,11 +150,33 @@ public class WorldBuilder {
                 Carcass infcarcass = new Carcass(35,true);
                 world.setTile(location, infcarcass);
                 break;
+            case "cordyceps rabbit":
+                world.setTile(location, new AdultRabbit(true));
+                break;
+            case "cordyceps wolf":
+                world.setTile(location, new AdultWolf(new WolfPack(), true));
+                break;
+            case "cordyceps bear":
+                Bear infectedbear = new AdultBear(true);
+                Territory bearterritory = new Territory(location, infectedbear, 2, world);
+                infectedbear.setTerritory(bearterritory);
+                world.setTile(location, infectedbear);
+                break;
         }
     }
 
     private boolean isKnownType(String type){
-        return type.equals("rabbit") || type.equals("grass") || type.equals("burrow") ||type.equals("wolf") || type.equals("bear") || type.equals("bush") || type.equals("carcass") || type.equals("carcass fungi");
+        return type.equals("rabbit") || 
+        type.equals("grass") || 
+        type.equals("burrow") || 
+        type.equals("wolf") || 
+        type.equals("bear") || 
+        type.equals("bush") || 
+        type.equals("carcass") || 
+        type.equals("carcass fungi") || 
+        type.equals("cordyceps rabbit") || 
+        type.equals("cordyceps wolf") ||
+        type.equals("cordyceps bear");
         
     }
 

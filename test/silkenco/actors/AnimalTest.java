@@ -19,7 +19,12 @@ public class AnimalTest {
     //Animal er abstrakt, så vi laver et simpelt dyr der kun bruger det Animal selv gør.
     private static class TestAnimal extends Animal {
         public TestAnimal(){
-            super(100, 100, 50, 0, 100);
+            super(100, 100, 50, 0, 100, false);
+        }
+
+        @Override
+        protected Class<? extends Animal> getSpecies(){
+            return TestAnimal.class;
         }
 
         @Override
@@ -117,11 +122,39 @@ public class AnimalTest {
     }
 
     @Test
+    public void maxEnergyIsFullInPrime(){
+        animal.setAge(25); //half of maxAge 50
+
+        assertEquals(100, animal.getMaxEnergy());
+    }
+
+    @Test
+    public void maxEnergyDeclinesWithAge(){
+        animal.setAge(38);
+        int middleAged = animal.getMaxEnergy();
+        animal.setAge(50);
+        int old = animal.getMaxEnergy();
+
+        assertTrue(middleAged < 100);
+        assertTrue(old < middleAged);
+        assertEquals(50, old);
+    }
+
+    @Test
+    public void sleepOnlyRestoresAgeAdjustedMaxEnergy(){
+        animal.setAge(50);
+        animal.currentEnergy = 10;
+        animal.sleep();
+
+        assertEquals(50, animal.currentEnergy);
+    }
+
+    @Test
     public void sleepGivesEnergyBack(){
         animal.currentEnergy = 10;
         animal.sleep();
 
-        assertEquals(animal.energy, animal.currentEnergy);
+        assertEquals(animal.getMaxEnergy(), animal.currentEnergy);
     }
 
     @Test

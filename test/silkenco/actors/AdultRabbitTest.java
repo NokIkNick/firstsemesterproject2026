@@ -28,7 +28,7 @@ public class AdultRabbitTest {
 
     @Test
     public void adultRabbitDigsAHole(){
-        AdultRabbit rabbit = new AdultRabbit();
+        AdultRabbit rabbit = new AdultRabbit(false);
         world.setTile(new Location(0, 0), rabbit);
         world.setCurrentLocation(world.getLocation(rabbit));
 
@@ -47,7 +47,7 @@ public class AdultRabbitTest {
 
     @Test
     public void adultRabbitOnlyDigsOnce(){
-        AdultRabbit rabbit = new AdultRabbit();
+        AdultRabbit rabbit = new AdultRabbit(false);
         world.setTile(new Location(0, 0), rabbit);
         world.setCurrentLocation(world.getLocation(rabbit));
 
@@ -64,8 +64,8 @@ public class AdultRabbitTest {
 
     @Test
     public void adultRabbitReproduces(){
-        AdultRabbit rabbit = new AdultRabbit();
-        AdultRabbit rabbit2 = new AdultRabbit();
+        AdultRabbit rabbit = new AdultRabbit(false);
+        AdultRabbit rabbit2 = new AdultRabbit(false);
 
         world.setTile(new Location(0, 0), rabbit);
         world.setTile(new Location(1, 0), rabbit2);
@@ -89,8 +89,8 @@ public class AdultRabbitTest {
 
     @Test
     public void reproduceResetsTimersAndGivesBabyAHome(){
-        AdultRabbit rabbit = new AdultRabbit();
-        AdultRabbit mate = new AdultRabbit();
+        AdultRabbit rabbit = new AdultRabbit(false);
+        AdultRabbit mate = new AdultRabbit(false);
         Rabbithole hole = new Rabbithole();
         rabbit.setHome(hole);
 
@@ -111,14 +111,14 @@ public class AdultRabbitTest {
 
     @Test
     public void noRoomToReproduce(){
-        AdultRabbit rabbit = new AdultRabbit();
-        AdultRabbit mate = new AdultRabbit();
+        AdultRabbit rabbit = new AdultRabbit(false);
+        AdultRabbit mate = new AdultRabbit(false);
 
         //Fylder hele verden op med kaniner.
         world.setTile(new Location(0, 0), rabbit);
         world.setTile(new Location(1, 0), mate);
-        world.setTile(new Location(0, 1), new AdultRabbit());
-        world.setTile(new Location(1, 1), new AdultRabbit());
+        world.setTile(new Location(0, 1), new AdultRabbit(false));
+        world.setTile(new Location(1, 1), new AdultRabbit(false));
 
         rabbit.reproduce(world, mate);
 
@@ -130,8 +130,8 @@ public class AdultRabbitTest {
 
     @Test
     public void detectMateFindsReadyRabbit(){
-        AdultRabbit rabbit = new AdultRabbit();
-        AdultRabbit mate = new AdultRabbit();
+        AdultRabbit rabbit = new AdultRabbit(false);
+        AdultRabbit mate = new AdultRabbit(false);
         world.setTile(new Location(0, 0), rabbit);
         world.setTile(new Location(1, 1), mate);
 
@@ -140,8 +140,8 @@ public class AdultRabbitTest {
 
     @Test
     public void detectMateIgnoresRabbitThatIsNotReady(){
-        AdultRabbit rabbit = new AdultRabbit();
-        AdultRabbit mate = new AdultRabbit();
+        AdultRabbit rabbit = new AdultRabbit(false);
+        AdultRabbit mate = new AdultRabbit(false);
         world.setTile(new Location(0, 0), rabbit);
         world.setTile(new Location(1, 1), mate);
 
@@ -153,8 +153,8 @@ public class AdultRabbitTest {
 
     @Test
     public void adultRabbitDoesNotMateInsideHole(){
-        AdultRabbit rabbit = new AdultRabbit();
-        AdultRabbit mate = new AdultRabbit();
+        AdultRabbit rabbit = new AdultRabbit(false);
+        AdultRabbit mate = new AdultRabbit(false);
         world.setTile(new Location(0, 0), rabbit);
         world.setTile(new Location(1, 0), mate);
         world.setCurrentLocation(world.getLocation(rabbit));
@@ -170,8 +170,8 @@ public class AdultRabbitTest {
 
     @Test
     public void deadRabbitStopsActing(){
-        AdultRabbit rabbit = new AdultRabbit();
-        AdultRabbit mate = new AdultRabbit();
+        AdultRabbit rabbit = new AdultRabbit(false);
+        AdultRabbit mate = new AdultRabbit(false);
         world.setTile(new Location(0, 0), rabbit);
         world.setTile(new Location(1, 0), mate);
         world.setCurrentLocation(world.getLocation(rabbit));

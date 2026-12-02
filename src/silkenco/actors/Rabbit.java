@@ -23,15 +23,15 @@ public abstract class Rabbit extends Animal{
     //max age measured in in-game days
     private static final int MAX_AGE_DAYS = 10;
 
-    public Rabbit(int age){
-        super(100, 100, MAX_AGE_DAYS * World.getTotalDayDuration(), age, 100);
+    public Rabbit(int age, boolean isInfected){
+        super(100, 100, MAX_AGE_DAYS * World.getTotalDayDuration(), age, 100, isInfected);
         this.homeHole = null;
         currentState = AnimalState.ROAMING;
     }
 
     @Override 
-    public void act(World world){
-        super.act(world);
+    protected void actNormal(World world){
+        super.actNormal(world);
 
         //we dont exist anymore.
         if(!world.contains(this)) return;
@@ -215,5 +215,10 @@ public abstract class Rabbit extends Animal{
 
     public void setHunger(int hunger){
         this.hunger = hunger;
+    }
+
+    @Override
+    protected Class<? extends Animal> getSpecies() {
+        return Rabbit.class;
     }
 }

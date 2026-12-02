@@ -63,11 +63,6 @@ public class FileIO {
         }
         type.trim();
 
-
-        
-
-        
-
         int min;
         int max;
         if(amount.contains("-")){

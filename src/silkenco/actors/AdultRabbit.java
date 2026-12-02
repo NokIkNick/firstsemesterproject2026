@@ -1,7 +1,11 @@
 package silkenco.actors;
 
+import itumulator.executable.DisplayInformation;
+import itumulator.executable.DynamicDisplayInformationProvider;
 import itumulator.world.Location;
 import itumulator.world.World;
+
+import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -9,13 +13,13 @@ import silkenco.enums.AnimalState;
 import silkenco.nonblocking.Rabbithole;
 
 
-public class AdultRabbit extends Rabbit implements IBreedable<AdultRabbit>{
+public class AdultRabbit extends Rabbit implements IBreedable<AdultRabbit>, DynamicDisplayInformationProvider{
     private int reproductionTimer;
     private int detectionRange;
     private int diggingCooldown;
 
-    public AdultRabbit(){
-        super(1);
+    public AdultRabbit(boolean isInfected){
+        super(1, isInfected);
         this.reproductionTimer = 0;
         this.detectionRange = 1;
         this.diggingCooldown = 0;
@@ -23,14 +27,14 @@ public class AdultRabbit extends Rabbit implements IBreedable<AdultRabbit>{
 
 
     @Override
-    public void act(World world){ 
+    protected void actNormal(World world){ 
         if(this.diggingCooldown == 0 && super.homeHole == null){
             this.dig(world);
         }  
 
-        super.act(world);
+        super.actNormal(world);
 
-        // The rabbit may have died in super.act(); a dead rabbit must not keep acting.
+        // The rabbit may have died in super.actNormal(); a dead rabbit must not keep acting.
         if(!world.contains(this)){
             return;
         }
@@ -80,7 +84,7 @@ public class AdultRabbit extends Rabbit implements IBreedable<AdultRabbit>{
         }
         
         List<Location> emptyLocations = new ArrayList<>(emptyLocationsSet);
-        BabyRabbit baby = new BabyRabbit();
+        BabyRabbit baby = new BabyRabbit(this.isInfected);
         world.setTile(emptyLocations.get(super.random.nextInt(emptyLocationsSet.size())), baby);
         chosenMate.resetReproductionTimer();
         this.resetReproductionTimer();
@@ -114,6 +118,14 @@ public class AdultRabbit extends Rabbit implements IBreedable<AdultRabbit>{
 
     public void resetReproductionTimer(){
         this.reproductionTimer = 15;
+    }
+
+    @Override
+    public DisplayInformation getInformation() {
+        if(isInfected) 
+        return new DisplayInformation(Color.green, "rabbit-large-fungi");
+    
+        return new DisplayInformation(Color.green, "rabbit-large");
     }
 
 }

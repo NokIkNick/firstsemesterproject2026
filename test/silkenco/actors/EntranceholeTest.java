@@ -26,7 +26,7 @@ public class EntranceholeTest{
 
     @Test 
     public void RabbitEntersHole(){
-        AdultRabbit rabbit = new AdultRabbit();
+        AdultRabbit rabbit = new AdultRabbit(false);
         //place rabbit on entrancehole
         world.setTile(new Location(1,1), rabbit);
         assertTrue(world.isOnTile(rabbit));
@@ -39,7 +39,7 @@ public class EntranceholeTest{
     @Test 
     public void RabbitLeavesHole(){
         //having a rabbit enter the hole
-        AdultRabbit rabbit = new AdultRabbit();
+        AdultRabbit rabbit = new AdultRabbit(false);
         world.setTile(new Location(1,1), rabbit);
         entrancehole.Enter(rabbit, world);
 
@@ -62,7 +62,7 @@ public class EntranceholeTest{
     public void EntranceholeDoesntDeteriorate(){
         //an entrancehole with a rabbit inside should not deteriorate, so the rabbit cannot get trapped.
         //having a rabbit enter the hole
-        AdultRabbit rabbit = new AdultRabbit();
+        AdultRabbit rabbit = new AdultRabbit(false);
         world.setTile(new Location(1,1), rabbit);
         entrancehole.Enter(rabbit, world);
         assertTrue(world.contains(entrancehole));
@@ -80,7 +80,7 @@ public class EntranceholeTest{
         for(int i = 0; i<15; i++){
             entrancehole.act(world);
         }
-        AdultRabbit rabbit = new AdultRabbit();
+        AdultRabbit rabbit = new AdultRabbit(false);
         world.setTile(new Location(1,1), rabbit);
         entrancehole.Enter(rabbit, world);
         assertTrue(world.contains(entrancehole));

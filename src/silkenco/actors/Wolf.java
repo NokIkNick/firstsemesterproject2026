@@ -17,16 +17,16 @@ public abstract class Wolf extends Animal{
     protected WolfPack pack;
     
     //Husk at have pack i konstruktør i baby og voksen
-    public Wolf(int age, WolfPack pack){
-        super(100, 100, 50, age, 100);
+    public Wolf(int age, WolfPack pack, boolean isInfected){
+        super(100, 100, 50, age, 100, isInfected);
         currentState = AnimalState.ROAMING; 
         this.pack = pack;
         pack.addWolf(this);
     }
 
     @Override
-    public void act(World world){
-        super.act(world);
+    protected void actNormal(World world){
+        super.actNormal(world);
 
         //hvis ulv er død-check
         if(!world.contains(this)) return;
@@ -141,7 +141,7 @@ protected void move(World world) {
     private void eat(Rabbit rabbit, World world) {
         rabbit.die(world);
         hunger = 100;
-        currentEnergy = 100;
+        currentEnergy = getMaxEnergy();
         pack.chooseTarget(null);
     }
 
@@ -272,5 +272,10 @@ protected void die(World world) {
         //ingen partner at finde miv
         return false; 
 
+    }
+
+    @Override
+    protected Class<? extends Animal> getSpecies() {
+        return Wolf.class;
     }
 }

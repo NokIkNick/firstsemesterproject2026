@@ -27,7 +27,7 @@ public class RabbitTest {
 
     @Test
     public void rabbitMoves(){
-        Rabbit rabbit = new AdultRabbit();
+        Rabbit rabbit = new AdultRabbit(false);
         Location currentLocation = new Location(0, 0);
 
         world.setTile(currentLocation, rabbit);
@@ -44,7 +44,7 @@ public class RabbitTest {
 
     @Test
     public void rabbitDiesOfOldAge(){
-        Rabbit rabbit = new AdultRabbit();
+        Rabbit rabbit = new AdultRabbit(false);
         world.setTile(new Location(0, 0), rabbit);
 
         //Spring frem til max alder, ellers dør den af sult før den bliver gammel.
@@ -70,7 +70,7 @@ public class RabbitTest {
 
     @Test
     public void rabbitdiesOfHunger(){
-        Rabbit rabbit = new AdultRabbit();
+        Rabbit rabbit = new AdultRabbit(false);
         world.setTile(new Location(0, 0), rabbit);
 
         world.setCurrentLocation(world.getLocation(rabbit));
@@ -93,7 +93,7 @@ public class RabbitTest {
     @Test
     public void rabbitEatsGrass(){
         //Baby så den ikke graver græsset væk.
-        Rabbit rabbit = new BabyRabbit();
+        Rabbit rabbit = new BabyRabbit(false);
         Grass grass = new Grass();
         world.setTile(new Location(0, 0), rabbit);
         world.setTile(new Location(0, 0), grass);
@@ -110,7 +110,7 @@ public class RabbitTest {
 
     @Test
     public void rabbitMovesTowardsGrass(){
-        Rabbit rabbit = new BabyRabbit();
+        Rabbit rabbit = new BabyRabbit(false);
         world.setTile(new Location(0, 0), rabbit);
         world.setTile(new Location(3, 3), new Grass());
         world.setCurrentLocation(world.getLocation(rabbit));
@@ -124,7 +124,7 @@ public class RabbitTest {
 
     @Test
     public void rabbitWandersWhenThereIsNoGrass(){
-        Rabbit rabbit = new BabyRabbit();
+        Rabbit rabbit = new BabyRabbit(false);
         Location start = new Location(2, 2);
         world.setTile(start, rabbit);
         world.setCurrentLocation(start);
@@ -138,7 +138,7 @@ public class RabbitTest {
 
     @Test
     public void rabbitGoesHomeAtNight(){
-        AdultRabbit rabbit = new AdultRabbit();
+        AdultRabbit rabbit = new AdultRabbit(false);
         world.setTile(new Location(0, 0), rabbit);
         world.setCurrentLocation(world.getLocation(rabbit));
         world.setNight();
@@ -154,7 +154,7 @@ public class RabbitTest {
 
     @Test
     public void rabbitSleepsAndLeavesInTheMorning(){
-        AdultRabbit rabbit = new AdultRabbit();
+        AdultRabbit rabbit = new AdultRabbit(false);
         world.setTile(new Location(0, 0), rabbit);
         world.setCurrentLocation(world.getLocation(rabbit));
         world.setNight();
@@ -166,7 +166,7 @@ public class RabbitTest {
         rabbit.currentEnergy = 20;
         rabbit.act(world);
         assertEquals(AnimalState.SLEEPING, rabbit.getCurrentState());
-        assertEquals(rabbit.energy, rabbit.currentEnergy);
+        assertEquals(rabbit.getMaxEnergy(), rabbit.currentEnergy);
 
         //Morgen, kaninen vågner og går ud af hullet igen.
         world.setDay();
@@ -179,7 +179,7 @@ public class RabbitTest {
 
     @Test
     public void rabbitDiesInHoleWithoutCarcass(){
-        AdultRabbit rabbit = new AdultRabbit();
+        AdultRabbit rabbit = new AdultRabbit(false);
         world.setTile(new Location(0, 0), rabbit);
         world.setCurrentLocation(world.getLocation(rabbit));
         world.setNight();
@@ -203,7 +203,7 @@ public class RabbitTest {
 
     @Test
     public void rabbitForgetsHomeWithoutEntrances(){
-        Rabbit rabbit = new BabyRabbit();
+        Rabbit rabbit = new BabyRabbit(false);
         world.setTile(new Location(0, 0), rabbit);
         world.setCurrentLocation(world.getLocation(rabbit));
 

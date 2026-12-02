@@ -22,8 +22,8 @@ public class AdultBear extends Bear implements IBreedable<AdultBear>, DynamicDis
     //how much room the bear needs in its stomach before it goes for berries
     private static final int BERRY_HUNGER_ROOM = 10;
 
-    public AdultBear(){
-        super(1);
+    public AdultBear(boolean isInfected){
+        super(1, isInfected);
     }
 
     public void huntTarget(World world){
@@ -310,9 +310,17 @@ public class AdultBear extends Bear implements IBreedable<AdultBear>, DynamicDis
 
     @Override
     public DisplayInformation getInformation() {
-        if(this.currentState == AnimalState.SLEEPING) return new DisplayInformation(Color.PINK, "bear-sleeping");
-
-        return new DisplayInformation(Color.DARK_GRAY, "bear");
+        if(this.isInfected){
+            if(currentState == AnimalState.SLEEPING){
+                return new DisplayInformation(Color.PINK, "bear-fungi-sleeping");
+            }
+            return new DisplayInformation(Color.PINK, "bear-fungi");
+        }else {
+            if(currentState == AnimalState.SLEEPING){
+                return new DisplayInformation(Color.PINK, "bear-sleeping");
+            }
+            return new DisplayInformation(Color.PINK, "bear");
+        }
     }
 
 }
