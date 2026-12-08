@@ -61,7 +61,7 @@ public class FileIO {
                 amount = part;
             }
         }
-        type.trim();
+        type = type.trim();
 
         int min;
         int max;
