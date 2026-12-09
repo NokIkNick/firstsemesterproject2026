@@ -26,11 +26,12 @@ public class AdultBear extends Bear implements IBreedable<AdultBear>, DynamicDis
         super(1, isInfected);
     }
 
-    public void huntTarget(World world){
-
-    }    
-
-    public void locateTarget(Set<Animal> prey,World world){
+    /**
+     * Locates the closest {@link Animal} of a Set of {@link Animal} and sets the field currentTarget to the found {@link Animal}.
+     * @param prey Set of {@link Animal} to look through.
+     * @param world
+     */
+    public void locateTarget(Set<Animal> prey, World world){
         this.currentTarget = Locator.locateClosestFromCollection(world, world.getLocation(this), prey);
         
         if(currentTarget == null) return;
@@ -38,6 +39,11 @@ public class AdultBear extends Bear implements IBreedable<AdultBear>, DynamicDis
         super.setCurrentState(AnimalState.HUNTING);
     }
 
+    /**
+     * Iterates over every tile in the bears territory, and looks for the hunting targets specified in the huntingTargets field on AdultBear.
+     * @param world
+     * @return Set of {@link Animal} found inside the territory.
+     */
     public Set<Animal> scanTerritoryForNewTarget(World world){
         return super.getTerritory().scanTerritory(world, this.huntingTargets);
     }
@@ -64,10 +70,6 @@ public class AdultBear extends Bear implements IBreedable<AdultBear>, DynamicDis
         return true;
     }
 
-    /**    
-     * 
-     * @see silkenco.actors.Bear#behave(itumulator.world.World)
-     */
     /**
      * Finds the closest bush with ripe berries inside the territory.
      * @param world
