@@ -17,6 +17,7 @@ import itumulator.world.Location;
 import itumulator.world.World;
 import silkenco.nonblocking.Entrancehole;
 import silkenco.nonblocking.Rabbithole;
+import silkenco.util.Locator;
 
 public class AdultRabbitTest {
     World world;
@@ -182,6 +183,14 @@ public class AdultRabbitTest {
 
         assertFalse(world.contains(rabbit));
         assertEquals(0, mate.getReproductionTimer());
+    }
+
+    @Test
+    public void rabbitLeavesACarcass(){
+       AdultRabbit rabbit = new AdultRabbit(false);
+       world.setTile(new Location(0, 0), rabbit);
+       rabbit.die(world);
+       assertNotNull(Locator.locateAll(world, Carcass.class)); 
     }
 
 }
