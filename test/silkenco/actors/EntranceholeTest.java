@@ -21,7 +21,7 @@ public class EntranceholeTest{
         rabbithole = new Rabbithole();
         world = new World(2);
         rabbithole.makeEntrance(new Location(1, 1), world);
-        entrancehole = (Entrancehole) world.getTile(new Location(1, 1)); //TODO se på downcasting!!
+        entrancehole = (Entrancehole) world.getTile(new Location(1, 1));
     }
 
     @Test 

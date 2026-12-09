@@ -104,7 +104,7 @@ public abstract class Rabbit extends Animal{
                 this.move(world);
             }
         }
-        if (currentEnergy>10){ //TODO make proper
+        if (currentEnergy>10){
             this.useEnergy();
         }
 

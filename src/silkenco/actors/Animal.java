@@ -199,7 +199,7 @@ public abstract class Animal implements Actor{
 
     public void useEnergy(){
         if (currentEnergy <= 0) {
-            throw new RuntimeException("Could not reduce energy, due to energy being too low."); //TODO make proper exception
+            throw new RuntimeException("Could not reduce energy, due to energy being too low.");
         }
         currentEnergy = currentEnergy - 10;
 
