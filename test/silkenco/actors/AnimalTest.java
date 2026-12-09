@@ -195,4 +195,21 @@ public class AnimalTest {
 
         assertEquals(new Location(2, 2), world.getLocation(animal));
     }
+
+    @Test
+    public void animalGetsCordyceps(){
+        assertFalse(animal.isInfected);
+        animal.setInfected(true);
+        assertTrue(animal.isInfected);
+    }
+
+    @Test
+    public void animalSpreadsCordyceps(){
+        animal.setInfected(true);
+        TestAnimal animal2 = new TestAnimal();
+        world.setTile(new Location(0,0), animal2);
+        assertFalse(animal2.isInfected);
+        animal.spreadSpores(world);
+        assertTrue(animal2.isInfected);
+    }
 }
